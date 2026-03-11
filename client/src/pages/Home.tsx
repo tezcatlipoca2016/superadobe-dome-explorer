@@ -11,12 +11,32 @@ import DomeDetailPanel from '@/components/DomeDetailPanel';
 import CrossSectionView from '@/components/CrossSectionView';
 import DomeScheduleTable from '@/components/DomeScheduleTable';
 import ConstructionDetails from '@/components/ConstructionDetails';
+import ImageCarousel, { type CarouselImage } from '@/components/ImageCarousel';
 import { type Dome, stats } from '@/lib/domeData';
 import { AnimatePresence } from 'framer-motion';
 import { ChevronDown, Compass, Layers, Ruler, Hammer, BookOpen } from 'lucide-react';
 
 const HERO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/hero-dome-village-SB2nzhopG9szVeZpPidowb.webp';
 const INTERIOR_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/dome-interior-YQHjziPTaEhpitSzx3Qrd2.webp';
+const AERIAL_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/01_aerial_view_TalkiKalli_9d0fa0fb.png';
+
+const CAROUSEL_IMAGES: CarouselImage[] = [
+  {
+    src: AERIAL_IMG,
+    alt: 'Aerial view of 22-dome superadobe complex on 1-hectare lot',
+    caption: 'Complete 22-dome village with beach access, sports field, and integrated landscaping',
+  },
+  {
+    src: INTERIOR_IMG,
+    alt: 'Interior of a superadobe dome showing curved ceiling and arched doorway',
+    caption: 'Interior view showing catenary dome ceiling, earth-plastered walls, and arched passageway',
+  },
+  {
+    src: HERO_IMG,
+    alt: 'Cluster of white superadobe domes with palm trees',
+    caption: 'Close-up of interconnected domes with natural ventilation openings and earth architecture',
+  },
+];
 
 function Section({ id, children, className = '' }: { id: string; children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
@@ -61,6 +81,7 @@ export default function Home() {
   const [mobileNav, setMobileNav] = useState(false);
 
   const navItems = [
+    { href: '#gallery', label: 'Gallery', icon: Compass },
     { href: '#overview', label: 'Overview', icon: Compass },
     { href: '#site-plan', label: 'Site Plan', icon: Layers },
     { href: '#cross-sections', label: 'Sections', icon: Ruler },
@@ -175,6 +196,20 @@ export default function Home() {
           </motion.div>
         </div>
       </header>
+
+      {/* Gallery Section */}
+      <Section id="gallery" className="py-16 sm:py-24">
+        <div className="container">
+          <SectionHeader
+            number="00 — Gallery"
+            title="Visual Tour"
+            subtitle="Explore the 22-dome complex through aerial photography and interior views. Each image showcases different aspects of the superadobe architecture and site integration."
+          />
+          <ImageCarousel images={CAROUSEL_IMAGES} autoPlayInterval={6000} />
+        </div>
+      </Section>
+
+      <ArchDivider />
 
       {/* Overview Section */}
       <Section id="overview" className="py-16 sm:py-24">
