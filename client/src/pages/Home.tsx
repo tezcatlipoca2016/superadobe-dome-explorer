@@ -16,11 +16,16 @@ import { type Dome, stats } from '@/lib/domeData';
 import { AnimatePresence } from 'framer-motion';
 import { ChevronDown, Compass, Layers, Ruler, Hammer, BookOpen } from 'lucide-react';
 
-const HERO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/hero-dome-village-SB2nzhopG9szVeZpPidowb.webp';
+const HERO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/pasted_file_sCdcMZ_image_d1152382.png';
 const INTERIOR_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/dome-interior-YQHjziPTaEhpitSzx3Qrd2.webp';
 const AERIAL_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/01_aerial_view_TalkiKalli_9d0fa0fb.png';
 
 const CAROUSEL_IMAGES: CarouselImage[] = [
+  {
+    src: HERO_IMG,
+    alt: 'Close-up cluster of superadobe domes showing catenary geometry and earth construction',
+    caption: 'Dome cluster detail showing catenary arch geometry, earth-filled walls, and arched passageways',
+  },
   {
     src: AERIAL_IMG,
     alt: 'Aerial view of 22-dome superadobe complex on 1-hectare lot',
@@ -30,11 +35,6 @@ const CAROUSEL_IMAGES: CarouselImage[] = [
     src: INTERIOR_IMG,
     alt: 'Interior of a superadobe dome showing curved ceiling and arched doorway',
     caption: 'Interior view showing catenary dome ceiling, earth-plastered walls, and arched passageway',
-  },
-  {
-    src: HERO_IMG,
-    alt: 'Cluster of white superadobe domes with palm trees',
-    caption: 'Close-up of interconnected domes with natural ventilation openings and earth architecture',
   },
 ];
 
