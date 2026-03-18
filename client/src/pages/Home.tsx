@@ -16,20 +16,20 @@ import { type Dome, stats } from '@/lib/domeData';
 import { AnimatePresence } from 'framer-motion';
 import { ChevronDown, Compass, Layers, Ruler, Hammer, BookOpen } from 'lucide-react';
 
-const HERO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/pasted_file_sCdcMZ_image_d1152382.png';
+const HERO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/01_aerial_view_TalkiKalli_0e4923a5.webp';
 const INTERIOR_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/dome-interior-YQHjziPTaEhpitSzx3Qrd2.webp';
-const AERIAL_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/01_aerial_view_TalkiKalli_9d0fa0fb.png';
+const CLUSTER_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/pasted_file_sCdcMZ_image_d1152382.png';
 
 const CAROUSEL_IMAGES: CarouselImage[] = [
   {
     src: HERO_IMG,
-    alt: 'Close-up cluster of superadobe domes showing catenary geometry and earth construction',
-    caption: 'Dome cluster detail showing catenary arch geometry, earth-filled walls, and arched passageways',
+    alt: 'Aerial view of complete 22-dome superadobe complex with beach access and sports field',
+    caption: 'Complete 22-dome village with beach access, sports field, and integrated landscaping',
   },
   {
-    src: AERIAL_IMG,
-    alt: 'Aerial view of 22-dome superadobe complex on 1-hectare lot',
-    caption: 'Complete 22-dome village with beach access, sports field, and integrated landscaping',
+    src: CLUSTER_IMG,
+    alt: 'Close-up cluster of superadobe domes showing catenary geometry and earth construction',
+    caption: 'Dome cluster detail showing catenary arch geometry, earth-filled walls, and arched passageways',
   },
   {
     src: INTERIOR_IMG,
