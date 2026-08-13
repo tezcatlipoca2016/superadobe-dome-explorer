@@ -11,10 +11,13 @@ import DomeDetailPanel from '@/components/DomeDetailPanel';
 import CrossSectionView from '@/components/CrossSectionView';
 import DomeScheduleTable from '@/components/DomeScheduleTable';
 import ConstructionDetails from '@/components/ConstructionDetails';
+import ConstructionTimeline from '@/components/ConstructionTimeline';
 import ImageCarousel, { type CarouselImage } from '@/components/ImageCarousel';
+import QuoteRequestForm from '@/components/QuoteRequestForm';
+import VerifiedStories from '@/components/VerifiedStories';
 import { type Dome, stats } from '@/lib/domeData';
 import { AnimatePresence } from 'framer-motion';
-import { ChevronDown, Compass, Layers, Ruler, Hammer, BookOpen } from 'lucide-react';
+import { ChevronDown, Clock3, Compass, Layers, Ruler, Hammer, BookOpen, MessageCircle, Send } from 'lucide-react';
 
 const HERO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/01_aerial_view_TalkiKalli_0e4923a5.webp';
 const INTERIOR_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/310419663029268014/Fc7vDNid5GZLT5Rb68PKsM/dome-interior-YQHjziPTaEhpitSzx3Qrd2.webp';
@@ -87,6 +90,9 @@ export default function Home() {
     { href: '#cross-sections', label: 'Sections', icon: Ruler },
     { href: '#schedule', label: 'Schedule', icon: BookOpen },
     { href: '#construction', label: 'Construction', icon: Hammer },
+    { href: '#timeline', label: 'Timeline', icon: Clock3 },
+    { href: '#stories', label: 'Stories', icon: MessageCircle },
+    { href: '#quote', label: 'Quote', icon: Send },
   ];
 
   return (
@@ -368,6 +374,48 @@ export default function Home() {
             subtitle="Wall assembly details, complete materials schedule, and step-by-step construction sequence for the 22-dome complex."
           />
           <ConstructionDetails />
+        </div>
+      </Section>
+
+      <ArchDivider />
+
+      {/* Construction Timeline */}
+      <Section id="timeline" className="py-16 sm:py-24">
+        <div className="container">
+          <SectionHeader
+            number="06 — Timeline"
+            title="From first survey to living village"
+            subtitle="Select a phase to see the indicative duration, dependencies, and practical outputs for a 22-dome build sequence."
+          />
+          <ConstructionTimeline />
+        </div>
+      </Section>
+
+      <ArchDivider />
+
+      {/* Verified Stories */}
+      <Section id="stories" className="py-16 sm:py-24">
+        <div className="container">
+          <SectionHeader
+            number="07 — Stories"
+            title="Credibility, documented honestly"
+            subtitle="A place for verified client voices and project case studies — published only when the source and permission are clear."
+          />
+          <VerifiedStories />
+        </div>
+      </Section>
+
+      <ArchDivider />
+
+      {/* Quote Request */}
+      <Section id="quote" className="py-16 sm:py-24">
+        <div className="container">
+          <SectionHeader
+            number="08 — Quote"
+            title="Shape a brief for your land"
+            subtitle="Start with the site, the climate, and the way people should move through it. Use the intake below to outline a custom dome configuration."
+          />
+          <QuoteRequestForm />
         </div>
       </Section>
 
