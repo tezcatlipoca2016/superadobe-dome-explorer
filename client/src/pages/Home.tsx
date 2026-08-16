@@ -13,6 +13,7 @@ import DomeScheduleTable from '@/components/DomeScheduleTable';
 import ConstructionDetails from '@/components/ConstructionDetails';
 import ConstructionTimeline from '@/components/ConstructionTimeline';
 import ImageCarousel, { type CarouselImage } from '@/components/ImageCarousel';
+import VisualGallery from '@/components/VisualGallery';
 import QuoteRequestForm from '@/components/QuoteRequestForm';
 import VerifiedStories from '@/components/VerifiedStories';
 import { type Dome, stats } from '@/lib/domeData';
@@ -208,10 +209,16 @@ export default function Home() {
         <div className="container">
           <SectionHeader
             number="00 — Gallery"
-            title="Visual Tour"
-            subtitle="Explore the 22-dome complex through aerial photography and interior views. Each image showcases different aspects of the superadobe architecture and site integration."
+            title="Visual Tour & Construction Archive"
+            subtitle="Explore the 22-dome complex through aerial photography, construction phases, and interior views with category filtering."
           />
-          <ImageCarousel images={CAROUSEL_IMAGES} autoPlayInterval={6000} />
+          <div className="space-y-12">
+            <ImageCarousel images={CAROUSEL_IMAGES} autoPlayInterval={6000} />
+            <div className="pt-8 border-t border-border">
+              <h3 className="font-display text-2xl text-foreground mb-6">Phase & Detail Archive</h3>
+              <VisualGallery />
+            </div>
+          </div>
         </div>
       </Section>
 

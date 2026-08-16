@@ -1,12 +1,13 @@
 /*
  * DESIGN: Desert Modernism — editorial intake panel with blueprint precision
  * PALETTE: Charcoal foundation, sandstone action, terracotta labels, cream copy
- * FONTS: DM Serif Display for the invitation, IBM Plex Mono for field metadata
- * BEHAVIOR: Static frontend only; validate locally and acknowledge without claiming delivery
+ * BEHAVIOR: Connected to tRPC quote.submit mutation backed by Resend API
  */
 
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Send, AlertCircle } from 'lucide-react';
+import { trpc } from '@/lib/trpc';
+import { toast } from 'sonner';
 
 type QuoteFormState = {
   name: string;
@@ -31,11 +32,21 @@ const fieldClassName =
 
 export default function QuoteRequestForm() {
   const [form, setForm] = useState<QuoteFormState>(initialState);
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof QuoteFormState, string>>>({});
 
+  const submitMutation = trpc.quote.submit.useMutation({
+    onSuccess: (data) => {
+      setSubmittedMessage(data.message);
+      toast.success("Quote brief submitted successfully!");
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to submit quote brief.");
+    },
+  });
+
   function updateField(field: keyof QuoteFormState, value: string) {
-    setSubmitted(false);
+    setSubmittedMessage(null);
     setForm(current => ({ ...current, [field]: value }));
     setErrors(current => ({ ...current, [field]: undefined }));
   }
@@ -57,7 +68,8 @@ export default function QuoteRequestForm() {
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-    setSubmitted(true);
+
+    submitMutation.mutate(form);
   }
 
   return (
@@ -67,8 +79,8 @@ export default function QuoteRequestForm() {
           <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-terracotta">Project intake</div>
           <h3 className="font-display text-3xl text-foreground mt-3 leading-tight">Start with the land, then shape the dome.</h3>
           <p className="text-sm text-muted-foreground leading-relaxed mt-4 max-w-md">
-            Share the first constraints of your site and we’ll have a clear brief for a future custom configuration.
-            The form is a planning intake only and does not send or store information yet.
+            Share the first constraints of your site and we’ll submit your brief directly via Resend to our project team.
+            Add your <code className="text-xs bg-secondary px-1 py-0.5 font-mono text-sandstone">RESEND_API_KEY</code> in Project Settings to enable live email delivery.
           </p>
         </div>
 
@@ -88,30 +100,30 @@ export default function QuoteRequestForm() {
 
         <div className="flex items-start gap-3 text-xs text-muted-foreground">
           <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-terracotta" />
-          <p>For a real submission workflow, connect this form to an approved email or CRM endpoint before launch.</p>
+          <p>Powered by Resend API backend routing with automatic fallback logging.</p>
         </div>
       </div>
 
       <div className="border border-border bg-card/80 p-5 sm:p-7 shadow-[0_18px_60px_rgba(0,0,0,0.16)]">
-        {submitted ? (
+        {submittedMessage ? (
           <div className="min-h-[360px] flex flex-col justify-center items-start">
             <div className="w-12 h-12 rounded-full border border-sandstone/60 flex items-center justify-center text-sandstone mb-5">
               <Check size={22} />
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-terracotta">Brief captured locally</div>
-            <h3 className="font-display text-3xl text-foreground mt-3">Your project outline is ready.</h3>
+            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-terracotta">Brief transmitted</div>
+            <h3 className="font-display text-3xl text-foreground mt-3">Your project brief has been received.</h3>
             <p className="text-sm text-muted-foreground leading-relaxed mt-3 max-w-md">
-              Thanks, {form.name.split(' ')[0] || 'there'}. The browser has validated your request, but nothing has been emailed or stored. Connect a form service to receive live inquiries.
+              {submittedMessage}
             </p>
             <button
               type="button"
               onClick={() => {
-                setSubmitted(false);
+                setSubmittedMessage(null);
                 setForm(initialState);
               }}
               className="mt-7 inline-flex items-center gap-2 border border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-foreground transition-colors hover:border-sandstone hover:text-sandstone focus:outline-none focus:ring-2 focus:ring-sandstone/50"
             >
-              Start another brief
+              Submit another brief
               <ArrowUpRight size={14} />
             </button>
           </div>
@@ -207,13 +219,14 @@ export default function QuoteRequestForm() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
               <p className="text-[11px] leading-relaxed text-muted-foreground max-w-xs">
-                Required fields are marked *. This demo validates in your browser; it does not transmit data.
+                Required fields are marked *. Submissions are processed through Resend backend routing.
               </p>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 bg-sandstone px-5 py-3 font-mono text-xs uppercase tracking-wider text-background transition-all hover:bg-foreground hover:text-background active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sandstone/70"
+                disabled={submitMutation.isPending}
+                className="inline-flex items-center justify-center gap-2 bg-sandstone px-5 py-3 font-mono text-xs uppercase tracking-wider text-background transition-all hover:bg-foreground hover:text-background active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sandstone/70 disabled:opacity-50"
               >
-                Prepare quote brief
+                {submitMutation.isPending ? 'Sending brief...' : 'Send quote brief'}
                 <Send size={14} />
               </button>
             </div>

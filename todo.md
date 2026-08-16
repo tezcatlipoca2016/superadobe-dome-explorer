@@ -147,3 +147,36 @@ The static frontend form can validate and acknowledge a request locally, but it 
 ## End
 
 - [ ] Checklist complete.
+
+## Current expansion — gallery, submissions, and timeline filters
+
+- [x] Confirm the form provider choice and collect the required endpoint or public identifiers.
+- [x] Upload or reference additional construction-phase and completed-dome images using the web asset workflow.
+- [x] Build an expanded gallery with categories, captions, and accessible slide controls.
+- [x] Add provider-aware quote submission with a transparent local fallback and clear loading/error states.
+- [x] Add climate presets that adjust indicative construction durations and planning notes.
+- [x] Add crew-size presets that adjust indicative durations and coordination notes.
+- [x] Keep the timeline ranges labeled as planning estimates rather than guarantees.
+- [x] Validate gallery navigation, provider fallback, filter combinations, and mobile layout.
+- [x] Save a checkpoint and deliver the expanded project.
+
+## Provider decision record
+
+The external form path must remain configurable. Formspree can receive standard HTML form fields through a unique endpoint. EmailJS can send a form through a configured service ID, template ID, and public key. No third-party credential or endpoint is available in the current task, so implementation must not invent one or pretend that live delivery is active.
+
+## Gallery content plan
+
+The gallery should include the aerial completed complex, an interior dome view, a close-up of the connected dome cluster, a cross-section or construction detail, and a site-plan or elevation reference. Captions should distinguish conceptual blueprint imagery from completed-project photography.
+
+## Timeline filter model
+
+Climate presets: arid / hot-dry, tropical / humid, and temperate / seasonal. Crew presets: small crew 4–6, medium crew 7–12, and large crew 13–20. Each selection should adjust phase ranges and add a short planning note without implying guaranteed schedules.
+
+## Completion record — current expansion
+
+- [x] Gallery expanded.
+- [x] Quote provider configured.
+- [x] Timeline climate filters added.
+- [x] Timeline crew filters added.
+- [x] QA complete.
+- [x] Checkpoint saved.
